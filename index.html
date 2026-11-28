@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>HTML Beautifier & Minifier</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <!-- CodeMirror CSS -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+        <!-- CodeMirror JS -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+        
+        <link rel="stylesheet" href="css/evs-html-beauty.css">
+
+    </head>
+
+    <body>
+
+        <div class="app-container">
+
+            <header class="app-header">
+                <h1><i class="fas fa-code"></i> HTML Beautifier</h1>
+                <div class="header-actions">
+                    <button class="btn-upload">
+                        <i class="fas fa-upload"></i> Upload
+                        <input type="file" accept=".html,.htm,.json" id="fileInputHeader">
+                    </button>
+                    <button class="btn-clear-header" onclick="clearAll()">
+                        <i class="fas fa-eraser"></i> Clear
+                    </button>
+                </div>
+            </header>
+
+            <div class="main-layout">
+
+                <div class="col-input">
+                    <div class="editor-box">
+                        <div class="box-header">
+                            <span><i class="fas fa-file-code"></i> Entrada</span>
+                            <span class="badge" id="inputBadge">0 caracteres</span>
+                        </div>
+                        <div class="editor-wrapper" id="inputWrapper">
+                            <textarea id="inputHtml" placeholder="Cole ou digite seu HTML ou JSON aqui..."></textarea>
+                        </div>
+                        <div class="box-footer">
+                            <span><i class="fas fa-lines"></i> Linhas: <strong id="inputLines">0</strong></span>
+                            <span><i class="fas fa-words"></i> Palavras: <strong id="inputWords">0</strong></span>
+                            <span><i class="fas fa-arrow-up-wide-short"></i> Tamanho: <strong id="inputSize">0 B</strong></span>
+                            <span><i class="fas fa-tag"></i> Tipo: <strong id="inputType">-</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-buttons">
+                    <button class="btn-view" onclick="viewInPlace()">
+                        <i class="fas fa-eye"></i> View
+                    </button>
+                    <button class="btn-view-screen" onclick="viewScreen()">
+                        <i class="fas fa-desktop"></i> View Screen
+                    </button>
+                    <button class="btn-beautify" onclick="beautifyHTML()">
+                        <i class="fas fa-wand-magic-sparkles"></i> Beautify
+                    </button>
+                    <button class="btn-minify" onclick="minifyHTML()">
+                        <i class="fas fa-compress"></i> Minify
+                    </button>
+                    <button class="btn-json" onclick="formatJSON()">
+                        <i class="fas fa-brackets-curly"></i> JSON
+                    </button>
+                    <button class="btn-copy" onclick="copyOutput()">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                    <button class="btn-download" onclick="downloadOutput()">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                    <button class="btn-upload-col">
+                        <i class="fas fa-folder-open"></i> Open
+                        <input type="file" accept=".html,.htm,.json" onchange="uploadFile(event)">
+                    </button>
+                    <button class="btn-clear-col" onclick="clearAll()">
+                        <i class="fas fa-eraser"></i> Clear
+                    </button>
+                </div>
+
+                <div class="col-output">
+                    <div class="editor-box">
+                        <div class="box-header">
+                            <span><i class="fas fa-file-pen"></i> Resultado</span>
+                            <span style="display: flex; gap: 8px; align-items: center;">
+                                <span class="badge" id="outputBadge">0 caracteres</span>
+                                <div class="view-actions">
+                                    <button onclick="showCodeView()" id="codeViewBtn" class="active">
+                                        <i class="fas fa-code"></i> Código
+                                    </button>
+                                    <button onclick="showRenderView()" id="renderViewBtn">
+                                        <i class="fas fa-eye"></i> Render
+                                    </button>
+                                </div>
+                            </span>
+                        </div>
+                        <div class="editor-wrapper" id="outputWrapper">
+                            <textarea id="outputHtml" placeholder="O resultado aparecerá aqui..." readonly></textarea>
+                            <div class="render-area" id="renderArea">
+                                <iframe id="renderIframe" sandbox="allow-scripts allow-same-origin"></iframe>
+                            </div>
+                        </div>
+                        <div class="box-footer">
+                            <span><i class="fas fa-lines"></i> Linhas: <strong id="outputLines">0</strong></span>
+                            <span><i class="fas fa-words"></i> Palavras: <strong id="outputWords">0</strong></span>
+                            <span><i class="fas fa-arrow-up-wide-short"></i> Compressão: <strong id="compression" class="highlight">0%</strong></span>
+                            <span><i class="fas fa-arrow-right-arrow-left"></i> Economia: <strong id="saved" class="highlight">0 B</strong></span>
+                            <span><i class="fas fa-tag"></i> Tipo: <strong id="outputType">-</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- VIEW SCREEN MODAL -->
+        <div class="modal-overlay" id="viewModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-desktop"></i> Visualização em Tela Cheia</h2>
+                    <button class="close-btn" onclick="closeViewScreen()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <iframe id="screenIframe" sandbox="allow-scripts allow-same-origin"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOAST - Rodapé -->
+        <div class="toast-container">
+            <div class="toast" id="toast">
+                <i class="fas fa-check-circle"></i>
+                <span id="toastMessage">Operação concluída</span>
+            </div>
+        </div>
+
+        <script src="js/evs-html-beautify.js"></script>
+    </body>
+
+</html>
