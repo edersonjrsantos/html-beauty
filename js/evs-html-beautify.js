@@ -630,13 +630,13 @@ document.getElementById("fileInputHeader").addEventListener("change", uploadFile
 // Load example
 // ============================
 var exampleHTML =
-  '<!DOCTYPE html>\n <html lang="pt-BR">\n <head>\n            <meta charset="UTF-8">\n            <meta name="viewport" content="width=device-width, initial-scale=1.0">\n            <title>Exemplo de HTML</title>\n            <style>\n                body {\n                    font-family: Arial, sans-serif;\n                    margin: 20px;\n                    background: #f5f5f5;\n                }\n                .container {\n                    max-width: 800px;\n                    margin: 0 auto;\n                    padding: 20px;\n                    background: white;\n                    border-radius: 8px;\n                    box-shadow: 0 2px 10px rgba(0,0,0,0.1);\n                }\n                h1 { color: #2c3e50; }\n                .highlight { background: #f1c40f; padding: 2px 8px; border-radius: 4px; }\n            <\/style>\n        <\/head>\n        <body>\n            <div class="container">\n                <h1>Olá, mundo!<\/h1>\n                <p>Este é um exemplo de HTML para <span class="highlight">beautify<\/span> ou <span class="highlight">minificar<\/span>.<\/p>\n                <ul>\n                    <li>Item 1<\/li>\n                    <li>Item 2<\/li>\n                    <li>Item 3<\/li>\n                <\/ul>\n                <script>\n                    console.log(\'Hello, world!\');\n                    function test() {\n                        return "JavaScript preservado";\n                    }\n                <\/script>\n            <\/div>\n        <\/body>\n        <\/html>';
+  '<!DOCTYPE html>\n <html lang="pt-BR">\n <head>\n <meta charset="UTF-8">\n <meta name="viewport" content="width=device-width, initial-scale=1.0">\n <title>HTML Example</title>\n <style>\n body {\n font-family: Arial, sans-serif;\n margin: 20px;\n background: #f5f5f5;\n }\n .container {\n max-width: 800px;\n margin: 0 auto;\n padding: 20px;\n background: white;\n border-radius: 8px;\n box-shadow: 0 2px 10px rgba(0,0,0,0.1);\n }\n h1 { color: #2c3e50; }\n .highlight { background: #f1c40f; padding: 2px 8px; border-radius: 4px; }\n <\/style>\n <\/head>\n <body>\n <div class="container">\n <h1>Hello world!<\/h1>\n <p>This is an example HTML for <span class="highlight">beautify<\/span> or <span class="highlight">minify<\/span>.<\/p>\n <ul>\n <li>Item 1<\/li>\n <li>Item 2<\/li>\n <li>Item 3<\/li>\n <\/ul>\n <script>\n console.log(\'Hello, world!\');\n function test() {\n return "JavaScript preserved";\n }\n <\/script>\n <\/div>\n <\/body>\n <\/html>';
 
 setTimeout(function () {
   if (!inputEditor.getValue()) {
     inputEditor.setValue(exampleHTML);
     processContent(exampleHTML);
-    showToast("Exemplo HTML carregado!", "info");
+    showToast("HTML example loaded!", "info");
   }
 }, 200);
 
