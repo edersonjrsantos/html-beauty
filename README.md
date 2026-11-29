@@ -111,12 +111,8 @@ html-beautifier/
 ├── index.html                 # Main HTML entry point
 ├── css/
 │   └── evs-html-beauty.css    # Application styles
-├── js/
-│   └── evs-html-beautify.js   # Application logic
-└── docs/                      # Screenshots for README
-    ├── screenshot-main.png
-    ├── screenshot-fullscreen.png
-    └── screenshot-render.png
+└── js/
+    └── evs-html-beautify.js   # Application 
 ```
 
 ---
