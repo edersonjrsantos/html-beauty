@@ -9,14 +9,13 @@ Built with ❤️ by [Ederson Jr Santos](https://github.com/edersonjrsantos) —
 ## 📸 Screenshots
 
 ### Main Interface Render View
-<img src="https://github.com/edersonjrsantos/docs/blob/main/html-beauty/html-beauty-home.png" alt="Main Interface" width="400">
+<img src="https://github.com/edersonjrsantos/docs/blob/main/html-beauty/html-beauty-home.png" alt="Main Interface" width="400" />
 
 ### View-Screen Preview Mode
-<img src="https://github.com/edersonjrsantos/docs/blob/main/html-beauty/html-beauty-view-screen.png" alt="View-Screen Preview Mode" width="400">
+<img src="https://github.com/edersonjrsantos/docs/blob/main/html-beauty/html-beauty-view-screen.png" alt="View-Screen Preview Mode" width="400" />
 
 ### Render Code Minify
-![Render View]()
-<img src="https://github.com/edersonjrsantos/docs/blob/main/html-beauty/html-beauty-minify.png" alt="Render Code Minify" width="400">
+<img src="https://github.com/edersonjrsantos/docs/blob/main/html-beauty/html-beauty-minify.png" alt="Render Code Minify" width="400" />
 
 ---
 
